@@ -50,3 +50,40 @@
 Система буде побудована на принципах SOLID та Інверсії Залежностей (DIP), щоб розділити відповідальності та забезпечити гнучкість.
 
 ### 2.1. Архітектурні принципи
+
+1. **SRP (Принцип єдиної відповідальності):** кожен клас відповідає лише за одну річ.
+   - Move визначає, який об'єкт який б'є.
+   - GameRules визначає результат раунду та кінець гри (до 3 перемог).
+   - Player обирає хід.
+   - GameDisplay виводить повідомлення в консоль і зчитує введення.
+   - GameController керує порядком раундів і рахує перемоги.
+2. **DIP (Принцип інверсії залежностей):**
+   - GameController залежить лише від інтерфейсів Player, GameRules та GameDisplay, а не від конкретних класів.
+   - Усі залежності передаються в GameController через конструктор.
+   - Конкретні об'єкти створює лише Main.
+
+### 2.2. Компоненти (Інтерфейси та Класи)
+
+1. **Моделі:**
+   - Move (enum): ROCK, SCISSORS, PAPER, метод beats(Move other).
+   - RoundResult (enum): HUMAN_WIN, COMPUTER_WIN, DRAW.
+2. **Інтерфейс Player:**
+   - chooseMove() повертає хід, або порожній результат, якщо гравець ввів "стоп".
+   - rememberOpponentMove(Move move) повідомляє, що обрав суперник у минулому раунді.
+   - HumanPlayer отримує хід через GameDisplay. Він приймає К, Н або П, а при невірному введенні просить ввести ще раз.
+   - FrequencyComputerPlayer (ШІ) ставить те, що б'є найчастіший вибір гравця. Поки історії ходів немає, він обирає випадково.
+3. **Інтерфейс GameRules:**
+   - determineRoundResult(Move human, Move computer) визначає результат раунду.
+   - isGameOver(int humanWins, int computerWins) перевіряє, чи хтось набрав 3 перемоги.
+   - StandardGameRules реалізує правила з пункту 1.2.
+4. **Інтерфейс GameDisplay:**
+   - showCountdown() виводить лічилку.
+   - askMove() зчитує введення гравця.
+   - showInvalidInput() виводить повідомлення про невірний вибір.
+   - showRound(Move human, Move computer, RoundResult result) показує ходи та результат раунду.
+   - showScore(int humanWins, int computerWins) показує рахунок.
+   - showFinalResult(boolean humanWon) показує переможця гри.
+   - ConsoleGameDisplay реалізує вивід у консоль.
+5. **GameController:**
+   - Отримує Player гравця, Player комп'ютера, GameRules та GameDisplay через конструктор.
+   - Якщо гравець ввів "стоп", не набравши 3 перемог, GameController фіксує його поразку.
