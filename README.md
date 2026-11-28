@@ -87,3 +87,76 @@
 5. **GameController:**
    - Отримує Player гравця, Player комп'ютера, GameRules та GameDisplay через конструктор.
    - Якщо гравець ввів "стоп", не набравши 3 перемог, GameController фіксує його поразку.
+
+### 2.3. UML-діаграма (спрощена)
+
+```mermaid
+classDiagram
+    class Main {
+        +main(String[] args) void
+    }
+    class GameController {
+        -Player human
+        -Player computer
+        -GameRules rules
+        -GameDisplay display
+        +play() void
+    }
+    class Player {
+        <<interface>>
+        +chooseMove() Optional~Move~
+        +rememberOpponentMove(Move move) void
+    }
+    class HumanPlayer {
+        -GameDisplay display
+    }
+    class FrequencyComputerPlayer {
+        -Map moveCounts
+        -Random random
+    }
+    class GameRules {
+        <<interface>>
+        +determineRoundResult(Move human, Move computer) RoundResult
+        +isGameOver(int humanWins, int computerWins) boolean
+    }
+    class StandardGameRules
+    class GameDisplay {
+        <<interface>>
+        +showCountdown() void
+        +askMove() String
+        +showInvalidInput() void
+        +showRound(Move human, Move computer, RoundResult result) void
+        +showScore(int humanWins, int computerWins) void
+        +showFinalResult(boolean humanWon) void
+    }
+    class ConsoleGameDisplay
+    class Move {
+        <<enumeration>>
+        ROCK
+        SCISSORS
+        PAPER
+        +beats(Move other) boolean
+    }
+    class RoundResult {
+        <<enumeration>>
+        HUMAN_WIN
+        COMPUTER_WIN
+        DRAW
+    }
+
+    Player <|.. HumanPlayer
+    Player <|.. FrequencyComputerPlayer
+    GameRules <|.. StandardGameRules
+    GameDisplay <|.. ConsoleGameDisplay
+
+    Main ..> GameController : створює
+    Main ..> HumanPlayer : створює
+    Main ..> FrequencyComputerPlayer : створює
+    Main ..> StandardGameRules : створює
+    Main ..> ConsoleGameDisplay : створює
+
+    GameController --> Player : використовує
+    GameController --> GameRules : використовує
+    GameController --> GameDisplay : використовує
+    HumanPlayer --> GameDisplay : використовує
+```
