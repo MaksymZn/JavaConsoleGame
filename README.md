@@ -92,71 +92,71 @@
 
 ```mermaid
 classDiagram
-    class Main {
-        +main(String[] args) void
+    class Player {
+        <<interface>>
+        +chooseMove() Optional~Move~
+        +rememberOpponentMove(Move)
+    }
+    class GameRules {
+        <<interface>>
+        +determineRoundResult(Move, Move) RoundResult
+        +isGameOver(int, int) boolean
+    }
+    class GameDisplay {
+        <<interface>>
+        +showCountdown()
+        +askMove() String
+        +showInvalidInput()
+        +showRound(Move, Move, RoundResult)
+        +showScore(int, int)
+        +showFinalResult(boolean)
+    }
+    class HumanPlayer {
+        -GameDisplay display
+        +chooseMove() Optional~Move~
+        +rememberOpponentMove(Move)
+    }
+    class FrequencyComputerPlayer {
+        -Map moveCounts
+        -Random random
+        +chooseMove() Optional~Move~
+        +rememberOpponentMove(Move)
+    }
+    class StandardGameRules {
+        +determineRoundResult(Move, Move) RoundResult
+        +isGameOver(int, int) boolean
+    }
+    class ConsoleGameDisplay {
+        -Scanner scanner
+        +showCountdown()
+        +askMove() String
+        +showInvalidInput()
+        +showRound(Move, Move, RoundResult)
+        +showScore(int, int)
+        +showFinalResult(boolean)
     }
     class GameController {
         -Player human
         -Player computer
         -GameRules rules
         -GameDisplay display
-        +play() void
+        +play()
     }
-    class Player {
-        <<interface>>
-        +chooseMove() Optional~Move~
-        +rememberOpponentMove(Move move) void
-    }
-    class HumanPlayer {
-        -GameDisplay display
-    }
-    class FrequencyComputerPlayer {
-        -Map moveCounts
-        -Random random
-    }
-    class GameRules {
-        <<interface>>
-        +determineRoundResult(Move human, Move computer) RoundResult
-        +isGameOver(int humanWins, int computerWins) boolean
-    }
-    class StandardGameRules
-    class GameDisplay {
-        <<interface>>
-        +showCountdown() void
-        +askMove() String
-        +showInvalidInput() void
-        +showRound(Move human, Move computer, RoundResult result) void
-        +showScore(int humanWins, int computerWins) void
-        +showFinalResult(boolean humanWon) void
-    }
-    class ConsoleGameDisplay
-    class Move {
-        <<enumeration>>
-        ROCK
-        SCISSORS
-        PAPER
-        +beats(Move other) boolean
-    }
-    class RoundResult {
-        <<enumeration>>
-        HUMAN_WIN
-        COMPUTER_WIN
-        DRAW
+    class Main {
+        +main()
     }
 
-    Player <|.. HumanPlayer
-    Player <|.. FrequencyComputerPlayer
-    GameRules <|.. StandardGameRules
-    GameDisplay <|.. ConsoleGameDisplay
-
-    Main ..> GameController : створює
-    Main ..> HumanPlayer : створює
-    Main ..> FrequencyComputerPlayer : створює
-    Main ..> StandardGameRules : створює
-    Main ..> ConsoleGameDisplay : створює
-
-    GameController --> Player : використовує
-    GameController --> GameRules : використовує
-    GameController --> GameDisplay : використовує
-    HumanPlayer --> GameDisplay : використовує
+    Player <|.. HumanPlayer : implements
+    Player <|.. FrequencyComputerPlayer : implements
+    GameRules <|.. StandardGameRules : implements
+    GameDisplay <|.. ConsoleGameDisplay : implements
+    GameController --> Player : uses
+    GameController --> GameRules : uses
+    GameController --> GameDisplay : uses
+    HumanPlayer --> GameDisplay : uses
+    Main ..> GameController : creates
+    Main ..> HumanPlayer : creates
+    Main ..> FrequencyComputerPlayer : creates
+    Main ..> StandardGameRules : creates
+    Main ..> ConsoleGameDisplay : creates
 ```
