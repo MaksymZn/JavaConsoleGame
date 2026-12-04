@@ -1,0 +1,26 @@
+package game;
+
+/**
+ * Інтерфейс виводу і введення (README, п. 2.2.4).
+ * Завдяки йому решта коду не знає, що гра саме консольна.
+ */
+public interface GameDisplay {
+
+    /** Виводить лічилку "Камінь, ножиці, папір, раз, два, три!". */
+    void showCountdown();
+
+    /** Зчитує введення гравця і повертає його як рядок. */
+    String askMove();
+
+    /** Повідомляє про невірний вибір. */
+    void showInvalidInput();
+
+    /** Показує ходи обох гравців і результат раунду. */
+    void showRound(Move human, Move computer, RoundResult result);
+
+    /** Показує поточний рахунок. */
+    void showScore(int humanWins, int computerWins);
+
+    /** Показує переможця гри. */
+    void showFinalResult(boolean humanWon);
+}
