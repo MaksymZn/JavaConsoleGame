@@ -1,4 +1,8 @@
-package game;
+package game.service;
+
+import game.interfaces.GameDisplay;
+import game.model.Move;
+import game.model.RoundResult;
 
 import java.util.Scanner;
 
