@@ -1,4 +1,7 @@
-package game;
+package game.interfaces;
+
+import game.model.Move;
+import game.model.RoundResult;
 
 /**
  * Інтерфейс правил гри (README, п. 2.2.3).
