@@ -6,6 +6,7 @@ import game.interfaces.Player;
 import game.service.ConsoleGameDisplay;
 import game.service.FrequencyComputerPlayer;
 import game.service.HumanPlayer;
+import game.service.PlayerNamePrompter;
 import game.service.StandardGameRules;
 
 import java.nio.charset.StandardCharsets;
@@ -22,6 +23,8 @@ public class Main {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
         GameDisplay display = new ConsoleGameDisplay(scanner);
+        // Ім'я зчитується до циклу гри. GameController про це не знає і не бачить Scanner.
+        new PlayerNamePrompter(display).prompt();
         Player human = new HumanPlayer(display);
         Player computer = new FrequencyComputerPlayer(new Random());
         GameRules rules = new StandardGameRules();

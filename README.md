@@ -20,7 +20,7 @@
 
 ### 1.3. Ігровий процес
 
-1. Гра починається. Йде лічилка-віршик "Камінь, ножиці, папір, раз, два, три!", виводиться в консолі.
+1. Гра починається з запиту імені. Гравець вводить ім'я в консоль. Порожній рядок не приймається: виводиться «Ім'я не може бути порожнім, введіть ще раз», і запит повторюється. Після імені виводиться вітання, далі лічилка-віршик "Камінь, ножиці, папір, раз, два, три!". Ім'я далі показується в рахунку та в підсумку гри.
 2. **Хід гравця:**
    - Гравець обирає 1 з 3 варіантів: камінь, ножиці або папір.
    - Він вводить в консоль букву К (Камінь), Н (Ножиці), П (Папір), рахується і нижній регістр і латинські літери (кирилиця: "К/к", "Н/н", "П/п"), (латиниця: "K/k", "H/h", "P/p").
@@ -55,12 +55,14 @@
    - Move визначає, який об'єкт який б'є.
    - GameRules визначає результат раунду та кінець гри (до 3 перемог).
    - Player обирає хід.
-   - GameDisplay виводить повідомлення в консоль і зчитує введення.
-   - GameController керує порядком раундів і рахує перемоги.
+   - GameDisplay виводить повідомлення в консоль і зчитує введення (хід і ім'я).
+   - PlayerNamePrompter лише запитує ім'я і не керує раундами.
+   - GameController керує порядком раундів і рахує перемоги. Він не знає ім'я і не читає консоль.
 2. **DIP (Принцип інверсії залежностей):**
-   - GameController залежить лише від інтерфейсів Player, GameRules та GameDisplay, а не від конкретних класів.
-   - Усі залежності передаються в GameController через конструктор.
-   - Конкретні об'єкти створює лише Main.
+   - GameController залежить лише від інтерфейсів Player, GameRules та GameDisplay, а не від конкретних класів чи Scanner.
+   - PlayerNamePrompter залежить лише від GameDisplay.
+   - Усі залежності передаються через конструктор.
+   - Конкретні об'єкти створює лише Main. Ім'я зчитується там само, до запуску GameController.
 
 ### 2.2. Компоненти (Інтерфейси та Класи)
 
@@ -77,14 +79,67 @@
    - isGameOver(int humanWins, int computerWins) перевіряє, чи хтось набрав 3 перемоги.
    - StandardGameRules реалізує правила з пункту 1.2.
 4. **Інтерфейс GameDisplay:**
+   - askPlayerName() зчитує один рядок з ім'ям.
+   - showInvalidName() повідомляє, що ім'я порожнє.
+   - showWelcome(String playerName) вітає гравця. Консольна реалізація запам'ятовує ім'я.
    - showCountdown() виводить лічилку.
    - askMove() зчитує введення гравця.
    - showInvalidInput() виводить повідомлення про невірний вибір.
    - showRound(Move human, Move computer, RoundResult result) показує ходи та результат раунду.
-   - showScore(int humanWins, int computerWins) показує рахунок.
+   - showScore(int humanWins, int computerWins) показує рахунок (з ім'ям, якщо його вже привітали).
    - showFinalResult(boolean humanWon) показує переможця гри.
    - ConsoleGameDisplay реалізує вивід у консоль.
+   - PlayerNamePrompter викликає askPlayerName, доки ім'я не буде непорожнім, потім showWelcome.
 5. **GameController:**
    - Отримує Player гравця, Player комп'ютера, GameRules та GameDisplay через конструктор.
    - Якщо гравець ввів "стоп", не набравши 3 перемог, GameController фіксує його поразку.
+
+### 2.3. UML
+
+```mermaid
+classDiagram
+    class Main
+    class GameController
+    class Player {
+        <<interface>>
+        +chooseMove() Optional
+        +rememberOpponentMove(Move)
+    }
+    class GameRules {
+        <<interface>>
+        +determineRoundResult(Move, Move) RoundResult
+        +isGameOver(int, int) boolean
+    }
+    class GameDisplay {
+        <<interface>>
+        +askPlayerName() String
+        +showInvalidName()
+        +showWelcome(String)
+        +showCountdown()
+        +askMove() String
+        +showInvalidInput()
+        +showRound(Move, Move, RoundResult)
+        +showScore(int, int)
+        +showFinalResult(boolean)
+    }
+    class PlayerNamePrompter {
+        +prompt() String
+    }
+    class HumanPlayer
+    class FrequencyComputerPlayer
+    class StandardGameRules
+    class ConsoleGameDisplay
+
+    Main --> GameController : створює
+    Main --> PlayerNamePrompter : створює
+    GameController --> Player : human, computer
+    GameController --> GameRules
+    GameController --> GameDisplay
+    PlayerNamePrompter --> GameDisplay
+    HumanPlayer ..|> Player
+    HumanPlayer --> GameDisplay
+    FrequencyComputerPlayer ..|> Player
+    StandardGameRules ..|> GameRules
+    ConsoleGameDisplay ..|> GameDisplay
+```
 
