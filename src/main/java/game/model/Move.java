@@ -1,4 +1,4 @@
-package game;
+package game.model;
 
 /**
  * Модель ходу: три об'єкти гри (README, п. 2.2.1).

@@ -1,4 +1,8 @@
-package game;
+package game.support;
+
+import game.interfaces.GameDisplay;
+import game.model.Move;
+import game.model.RoundResult;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

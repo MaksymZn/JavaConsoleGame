@@ -1,5 +1,13 @@
 package game;
 
+import game.interfaces.GameDisplay;
+import game.interfaces.GameRules;
+import game.interfaces.Player;
+import game.service.ConsoleGameDisplay;
+import game.service.FrequencyComputerPlayer;
+import game.service.HumanPlayer;
+import game.service.StandardGameRules;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 import java.util.Scanner;
