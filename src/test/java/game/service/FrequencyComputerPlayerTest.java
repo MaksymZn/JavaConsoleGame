@@ -1,8 +1,9 @@
-package game;
+package game.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import game.model.Move;
 import java.util.EnumSet;
 import java.util.Random;
 import java.util.Set;

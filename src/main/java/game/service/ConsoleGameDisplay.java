@@ -1,4 +1,8 @@
-package game;
+package game.service;
+
+import game.interfaces.GameDisplay;
+import game.model.Move;
+import game.model.RoundResult;
 
 import java.util.Scanner;
 
@@ -9,6 +13,7 @@ import java.util.Scanner;
 public class ConsoleGameDisplay implements GameDisplay {
 
     private final Scanner scanner;
+    private String playerName = "Ви";
 
     public ConsoleGameDisplay(Scanner scanner) {
         this.scanner = scanner;
@@ -18,6 +23,26 @@ public class ConsoleGameDisplay implements GameDisplay {
     public void showCountdown() {
         System.out.println();
         System.out.println("Камінь, ножиці, папір, раз, два, три!");
+    }
+
+    @Override
+    public String askPlayerName() {
+        System.out.print("Введіть ваше ім'я: ");
+        if (!scanner.hasNextLine()) {
+            return "Гравець";
+        }
+        return scanner.nextLine();
+    }
+
+    @Override
+    public void showInvalidName() {
+        System.out.println("Ім'я не може бути порожнім, введіть ще раз");
+    }
+
+    @Override
+    public void showWelcome(String playerName) {
+        this.playerName = playerName;
+        System.out.println("Вітаємо, " + playerName + "! Гра до 3 перемог.");
     }
 
     @Override
@@ -53,16 +78,16 @@ public class ConsoleGameDisplay implements GameDisplay {
 
     @Override
     public void showScore(int humanWins, int computerWins) {
-        System.out.println("Рахунок: Ви " + humanWins + " : " + computerWins + " Комп'ютер");
+        System.out.println("Рахунок: " + playerName + " " + humanWins + " : " + computerWins + " Комп'ютер");
     }
 
     @Override
     public void showFinalResult(boolean humanWon) {
         System.out.println();
         if (humanWon) {
-            System.out.println("Вітаємо! Ви перемогли в грі!");
+            System.out.println("Вітаємо, " + playerName + "! Ви перемогли в грі!");
         } else {
-            System.out.println("Гру виграв комп'ютер.");
+            System.out.println(playerName + ", гру виграв комп'ютер.");
         }
     }
 }
