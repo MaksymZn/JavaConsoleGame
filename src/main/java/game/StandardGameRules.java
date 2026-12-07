@@ -1,8 +1,4 @@
-package game.service;
-
-import game.interfaces.GameRules;
-import game.model.Move;
-import game.model.RoundResult;
+package game;
 
 /**
  * Стандартні правила (README, п. 1.1 і 1.2): гра до 3 перемог.

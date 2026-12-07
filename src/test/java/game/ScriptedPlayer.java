@@ -1,7 +1,4 @@
-package game.support;
-
-import game.interfaces.Player;
-import game.model.Move;
+package game;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

@@ -1,8 +1,4 @@
-package game.service;
-
-import game.interfaces.GameDisplay;
-import game.interfaces.Player;
-import game.model.Move;
+package game;
 
 import java.util.Optional;
 

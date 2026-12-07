@@ -1,6 +1,4 @@
-package game.interfaces;
-
-import game.model.Move;
+package game;
 
 import java.util.Optional;
 

@@ -1,4 +1,4 @@
-package game.model;
+package game;
 
 /**
  * Результат одного раунду (README, п. 2.2.1).

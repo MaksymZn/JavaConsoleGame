@@ -1,7 +1,4 @@
-package game.service;
-
-import game.interfaces.Player;
-import game.model.Move;
+package game;
 
 import java.util.EnumMap;
 import java.util.Map;
